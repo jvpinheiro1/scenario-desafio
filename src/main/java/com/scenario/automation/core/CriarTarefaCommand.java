@@ -1,9 +1,10 @@
 package com.scenario.automation.core;
 
-import com.scenario.automation.server.model.Tarefa;
-import com.scenario.automation.server.repository.TarefaRepository;
+import com.scenario.automation.core.model.Tarefa;
 
-public class CriarTarefaCommand implements Task, java.io.Serializable {
+public class CriarTarefaCommand implements Task {
+    private static final long serialVersionUID = 1L;
+
     private String titulo;
     private String descricao;
     
@@ -13,13 +14,12 @@ public class CriarTarefaCommand implements Task, java.io.Serializable {
         this.descricao = descricao;
     }
 
-    public void execute(TarefaRepository tarefaRepository) {
+    @Override
+    public Tarefa execute(TarefaRepositoryPort tarefaRepository) {
         Tarefa novaTarefa = new Tarefa(titulo, descricao);
         System.out.println(novaTarefa);
-        tarefaRepository.salvarTarefa(novaTarefa);
         System.out.println("[Servidor] Tarefa salva no banco via rede: " + this.titulo);
+        Tarefa tarefaSalva = tarefaRepository.salvarTarefa(novaTarefa);
+        return tarefaSalva;
     }
-    
-
-
 }

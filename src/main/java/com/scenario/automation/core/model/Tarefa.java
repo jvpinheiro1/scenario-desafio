@@ -1,6 +1,6 @@
-package com.scenario.automation.server.model;
+package com.scenario.automation.core.model;
 
-public class Tarefa {
+public class Tarefa  implements java.io.Serializable{
     private Long Id;
     private String titulo;
     private String descricao;
@@ -39,7 +39,11 @@ public class Tarefa {
     public void setConcluida(boolean concluida) {
         this.concluida = concluida;
     }
-
+    
+    @Override
+    public String toString() {
+        return "Tarefa{id=" + Id + ", titulo='" + titulo + "', descricao='" + descricao + "', concluida=" + concluida + "}";
+    }
     
 
 
