@@ -10,13 +10,13 @@ import com.scenario.automation.core.model.Tarefa;
 
 public class TarefaRepository implements TarefaRepositoryPort{
     private java.sql.Connection getConnection() throws java.sql.SQLException {
-        return java.sql.DriverManager.getConnection("jdbc:h2:mem:scenariodb;DB_CLOSE_DELAY=-1", "sa", "");
+    //    return java.sql.DriverManager.getConnection("jdbc:h2:mem:scenariodb;DB_CLOSE_DELAY=-1", "sa", "");
+        return java.sql.DriverManager.getConnection("jdbc:sqlite:demo/tarefas.db");
     }
-
     public void inicializarBanco(){
         try (Connection connection = getConnection()) {
-            String sql = "CREATE TABLE IF NOT EXISTS TAREFA (ID BIGINT AUTO_INCREMENT PRIMARY KEY,TITULO VARCHAR(255) NOT NULL, DESCRICAO VARCHAR(500),  CONCLUIDA BOOLEAN DEFAULT FALSE)";
-            org.h2.tools.Server.createWebServer("-web", "-webPort", "8082").start();
+            String sql = "CREATE TABLE IF NOT EXISTS TAREFA (ID INTEGER PRIMARY KEY AUTOINCREMENT,TITULO VARCHAR(255) NOT NULL, DESCRICAO VARCHAR(500),  CONCLUIDA BOOLEAN DEFAULT FALSE)";
+            // org.h2.tools.Server.createWebServer("-web", "-webPort", "8082").start();
             connection.createStatement().execute(sql);
             System.out.println("Banco de dados inicializado com sucesso.");
         } catch (Exception e) {
@@ -31,7 +31,7 @@ public class TarefaRepository implements TarefaRepositoryPort{
             stmt.setString(1, novaTarefa.getTitulo());
             stmt.setString(2, novaTarefa.getDescricao());   
             stmt.executeUpdate();
-            // Obter o ID gerado e atribuir à tarefa
+            // id gerado e atribuir à tarefa
             var generatedKeys = stmt.getGeneratedKeys();
             if (generatedKeys.next()) { 
                 novaTarefa.setId(generatedKeys.getLong(1));
